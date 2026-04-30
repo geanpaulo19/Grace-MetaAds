@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Strategy — Quick Summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #9B7A44;
+    --ink: #1A1610;
+    --smoke: #F7F4EF;
+    --stone: #E2DDD5;
+    --ash: #8A8278;
+    --white: #FDFCFA;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--smoke);
+    color: var(--ink);
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 60% at 85% 10%, rgba(201,169,110,0.13) 0%, transparent 55%),
+      radial-gradient(ellipse 35% 50% at 5% 90%, rgba(201,169,110,0.07) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .header-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-title em { font-style: italic; color: var(--gold-light); }
+
+  .header-sub {
+    font-size: 0.8rem;
+    color: var(--ash);
+    margin-bottom: 2rem;
+  }
+
+  .header-pills {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    border: 1px solid rgba(201,169,110,0.35);
+    padding: 0.35rem 1rem;
+    font-size: 0.72rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  /* ── SECTION LABEL ── */
+  .label {
+    font-size: 0.63rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── GOAL STRIP ── */
+  .goal-strip {
+    background: var(--white);
+    border: 1px solid var(--stone);
+    border-left: 3px solid var(--gold);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .goal-item { flex: 1; min-width: 180px; }
+
+  .goal-icon { font-size: 1.3rem; margin-bottom: 0.3rem; display: block; }
+
+  .goal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .goal-text { font-size: 0.82rem; color: var(--ash); }
+
+  /* ── AUDIENCE TIERS ── */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) { .tier-grid { grid-template-columns: 1fr; } }
+
+  .tier {
+    background: var(--white);
+    border: 1px solid var(--stone);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .tier-head {
+    padding: 0.9rem 1.1rem;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .tier-temp {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .temp-cold { background: #4A7CB5; }
+  .temp-warm { background: #C47A3A; }
+  .temp-hot  { background: #A03030; }
+
+  .tier-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 300;
+  }
+
+  .tier-body { padding: 1rem 1.1rem; }
+
+  .tier-who {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--gold-dark);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .tier-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .tier-points li {
+    font-size: 0.8rem;
+    color: var(--ash);
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .tier-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 1px;
+  }
+
+  .tier-cta {
+    margin-top: 0.9rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--stone);
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+
+  .tier-cta strong { color: var(--gold-dark); }
+
+  /* ── FUNNEL ── */
+  .funnel-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: var(--white);
+    border: 1px solid var(--stone);
+    overflow: hidden;
+  }
+
+  @media (max-width: 640px) { .funnel-row { grid-template-columns: 1fr 1fr; } }
+
+  .funnel-col {
+    padding: 1.25rem 1rem;
+    border-right: 1px solid var(--stone);
+    position: relative;
+  }
+
+  .funnel-col:last-child { border-right: none; }
+
+  .funnel-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .funnel-stage {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .funnel-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .funnel-col-desc { font-size: 0.78rem; color: var(--ash); line-height: 1.5; }
+
+  .funnel-arrow {
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid var(--stone);
+    z-index: 2;
+    display: none;
+  }
+
+  @media (min-width: 641px) { .funnel-arrow { display: block; } }
+
+  /* ── PHASES ── */
+  .phase-timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) { .phase-timeline { grid-template-columns: 1fr; } }
+
+  .phase-card {
+    background: var(--white);
+    border: 1px solid var(--stone);
+    overflow: hidden;
+  }
+
+  .phase-card-head {
+    background: var(--ink);
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .phase-num-badge {
+    font-size: 0.65rem;
+    color: var(--gold);
+    border: 1px solid var(--gold-dark);
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .phase-period {
+    font-size: 0.7rem;
+    color: var(--ash);
+    letter-spacing: 0.05em;
+  }
+
+  .phase-card-body { padding: 1rem; }
+
+  .phase-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .phase-budget {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-dark);
+    margin-bottom: 0.65rem;
+  }
+
+  .phase-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .phase-points li {
+    font-size: 0.78rem;
+    color: var(--ash);
+    padding-left: 0.85rem;
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .phase-points li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 1.1rem;
+    top: -3px;
+  }
+
+  /* ── AD SETS ── */
+  .adset-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) { .adset-grid { grid-template-columns: 1fr; } }
+
+  .adset-card {
+    background: var(--white);
+    border: 1px solid var(--stone);
+    overflow: hidden;
+  }
+
+  .adset-head {
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--stone);
+    background: rgba(201,169,110,0.06);
+  }
+
+  .adset-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .adset-name { font-size: 0.82rem; font-weight: 500; color: var(--ink); }
+
+  .adset-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .adset-row { display: flex; justify-content: space-between; gap: 0.5rem; }
+
+  .adset-key {
+    font-size: 0.65rem;
+    color: var(--ash);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    flex-shrink: 0;
+  }
+
+  .adset-val { font-size: 0.8rem; color: var(--ink); text-align: right; }
+
+  .adset-divider { height: 1px; background: var(--stone); margin: 0.1rem 0; }
+
+  /* ── BUDGET ── */
+  .budget-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1px;
+    background: var(--stone);
+    border: 1px solid var(--stone);
+    overflow: hidden;
+  }
+
+  .budget-cell {
+    background: var(--white);
+    padding: 0.85rem 1.1rem;
+  }
+
+  .budget-cell.head {
+    background: var(--ink);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .budget-phase { font-size: 0.85rem; color: var(--ink); }
+  .budget-period { font-size: 0.75rem; color: var(--ash); margin-top: 0.1rem; }
+
+  .budget-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold-dark);
+  }
+
+  .budget-cell.total { background: rgba(201,169,110,0.08); }
+  .budget-cell.total .budget-phase { font-weight: 500; }
+
+  /* ── KPI ROW ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--stone);
+    border-top: 2px solid var(--gold);
+    padding: 1rem 1.1rem;
+  }
+
+  .kpi-metric { font-size: 0.72rem; color: var(--ash); margin-bottom: 0.3rem; }
+
+  .kpi-target {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold-dark);
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+  }
+
+  .kpi-note { font-size: 0.72rem; color: var(--ash); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(201,169,110,0.07);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  .callout-text { font-size: 0.82rem; color: var(--ink); line-height: 1.6; }
+
+  .callout-text strong { color: var(--gold-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 1.75rem 2rem;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-note { font-size: 0.7rem; color: var(--ash); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.12s; }
+  .d3 { animation-delay: 0.19s; }
+  .d4 { animation-delay: 0.26s; }
+  .d5 { animation-delay: 0.33s; }
+  .d6 { animation-delay: 0.40s; }
+  .d7 { animation-delay: 0.47s; }
+  .d8 { animation-delay: 0.54s; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-eyebrow">Quick Reference · Meta Ads Strategy</p>
+  <h1 class="header-title">The <em>Soulfluence</em> Meta Ads Plan</h1>
+  <p class="header-sub">Grace Najean · Lombok Retreat Campaign · May – November 2026</p>
+  <div class="header-pills">
+    <span class="pill">🗓 May – Nov 2026</span>
+    <span class="pill">🏝 Lombok Retreat · Nov 14–22</span>
+    <span class="pill">💰 ~$3.5K–6.5K Total</span>
+    <span class="pill">📱 Meta (FB + IG)</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- GOAL -->
+  <div class="animate d1">
+    <p class="label">The Goal</p>
+    <div class="goal-strip">
+      <div class="goal-item">
+        <span class="goal-icon">🎯</span>
+        <div class="goal-title">Fill the Retreat</div>
+        <div class="goal-text">Drive applications and discovery call bookings for the Lombok retreat through a structured paid ads funnel on Meta.</div>
+      </div>
+      <div class="goal-item">
+        <span class="goal-icon">🌱</span>
+        <div class="goal-title">Build an Audience</div>
+        <div class="goal-text">Grow Grace's pixel data and warm audience pool so future campaigns (Q1 2027+) launch with a head start.</div>
+      </div>
+      <div class="goal-item">
+        <span class="goal-icon">💎</span>
+        <div class="goal-title">Keep it Premium</div>
+        <div class="goal-text">Every ad must feel elevated and soulful — never pushy. The brand tone is luxury transformational, not hype.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIENCE -->
+  <div class="animate d2">
+    <p class="label">Who We're Targeting — 3 Audience Tiers</p>
+    <div class="tier-grid">
+      <div class="tier">
+        <div class="tier-head">
+          <span class="tier-temp temp-cold"></span>
+          <span class="tier-name">Cold — New Audience</span>
+        </div>
+        <div class="tier-body">
+          <div class="tier-who">Who they are</div>
+          <ul class="tier-points">
+            <li>Never heard of Grace before</li>
+            <li>Interested in spirituality, leadership, wellness travel</li>
+            <li>Ages 30–55, all genders</li>
+            <li>AU, UK, US, Canada, Singapore</li>
+          </ul>
+          <div class="tier-cta"><strong>Ad goal:</strong> Make them stop and say "Who is this?"</div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-head">
+          <span class="tier-temp temp-warm"></span>
+          <span class="tier-name">Warm — Already Aware</span>
+        </div>
+        <div class="tier-body">
+          <div class="tier-who">Who they are</div>
+          <ul class="tier-points">
+            <li>Visited the website or landing page</li>
+            <li>Watched 50%+ of a video ad</li>
+            <li>Engaged with Grace's Instagram</li>
+            <li>On the email list (uploaded as Custom Audience)</li>
+          </ul>
+          <div class="tier-cta"><strong>Ad goal:</strong> Build trust, show testimonials, push to apply.</div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-head">
+          <span class="tier-temp temp-hot"></span>
+          <span class="tier-name">Hot — High Intent</span>
+        </div>
+        <div class="tier-body">
+          <div class="tier-who">Who they are</div>
+          <ul class="tier-points">
+            <li>Visited the retreat page in the last 7 days</li>
+            <li>Clicked a CTA but didn't book</li>
+            <li>Watched 75%+ of a retreat video</li>
+          </ul>
+          <div class="tier-cta"><strong>Ad goal:</strong> Create urgency. Book the discovery call now.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUNNEL -->
+  <div class="animate d3">
+    <p class="label">How the Funnel Works — 4 Steps</p>
+    <div class="funnel-row">
+      <div class="funnel-col">
+        <div class="funnel-step-num">1</div>
+        <div class="funnel-stage">Awareness</div>
+        <div class="funnel-col-title">Stop the Scroll</div>
+        <div class="funnel-col-desc">Short 15–30s Reels to cold audiences. Introduce Grace's world. No selling yet — just curiosity.</div>
+        <div class="funnel-arrow"></div>
+      </div>
+      <div class="funnel-col">
+        <div class="funnel-step-num">2</div>
+        <div class="funnel-stage">Consideration</div>
+        <div class="funnel-col-title">Build Trust</div>
+        <div class="funnel-col-desc">Testimonial videos (60–90s) for warm audiences. Show transformation. Link to the retreat page.</div>
+        <div class="funnel-arrow"></div>
+      </div>
+      <div class="funnel-col">
+        <div class="funnel-step-num">3</div>
+        <div class="funnel-stage">Conversion</div>
+        <div class="funnel-col-title">Drive the Decision</div>
+        <div class="funnel-col-desc">Urgency ads to hot audiences. "Spots filling fast." CTA: Book a discovery call via Calendly.</div>
+        <div class="funnel-arrow"></div>
+      </div>
+      <div class="funnel-col">
+        <div class="funnel-step-num">4</div>
+        <div class="funnel-stage">Post-Click</div>
+        <div class="funnel-col-title">Call → Enroll</div>
+        <div class="funnel-col-desc">Discovery call booked. Grace closes the sale. Pixel tracks every step for smarter retargeting.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="animate d4">
+    <p class="label">3 Campaign Phases</p>
+    <div class="phase-timeline">
+      <div class="phase-card">
+        <div class="phase-card-head">
+          <span class="phase-num-badge">Phase 1</span>
+          <span class="phase-period">May – Jun</span>
+        </div>
+        <div class="phase-card-body">
+          <div class="phase-card-title">Awareness & Setup</div>
+          <div class="phase-budget">$8–15/day</div>
+          <ul class="phase-points">
+            <li>Install Meta Pixel on all pages</li>
+            <li>Upload email list, create Lookalikes</li>
+            <li>Perth photoshoot (May 7) → first ad creative batch</li>
+            <li>Launch cold awareness Reels</li>
+            <li>Test 3–4 ad creative variants</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-card-head">
+          <span class="phase-num-badge">Phase 2</span>
+          <span class="phase-period">Jul – Sep</span>
+        </div>
+        <div class="phase-card-body">
+          <div class="phase-card-title">Lead Gen & Launch</div>
+          <div class="phase-budget">$20–35/day</div>
+          <ul class="phase-points">
+            <li>Activate all 3 ad sets (Cold/Warm/Hot)</li>
+            <li>Chennai Keynote clips (Jul 24) → authority ads</li>
+            <li>Live retreat landing page + application form</li>
+            <li>Target: 200+ leads collected</li>
+            <li>Begin discovery call bookings</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-card-head">
+          <span class="phase-num-badge">Phase 3</span>
+          <span class="phase-period">Oct – Nov 14</span>
+        </div>
+        <div class="phase-card-body">
+          <div class="phase-card-title">Urgency & Close</div>
+          <div class="phase-budget">$40–70/day</div>
+          <ul class="phase-points">
+            <li>Pause cold ads — focus 100% on retargeting</li>
+            <li>Countdown creative: "X spots remain"</li>
+            <li>Perth Keynote clips (Aug 19) → BOFU ads</li>
+            <li>Max frequency on hot audiences</li>
+            <li>Stop when retreat is full</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD SETS -->
+  <div class="animate d5">
+    <p class="label">The 3 Active Ad Sets (Running Simultaneously at Peak)</p>
+    <div class="adset-grid">
+      <div class="adset-card">
+        <div class="adset-head">
+          <span class="adset-dot" style="background:#4A7CB5"></span>
+          <span class="adset-name">Ad Set A — Cold</span>
+        </div>
+        <div class="adset-body">
+          <div class="adset-row"><span class="adset-key">Budget</span><span class="adset-val">$8–12/day</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Placement</span><span class="adset-val">IG Reels + Feed</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Creative</span><span class="adset-val">15–30s brand Reel</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">CTA</span><span class="adset-val">Learn More → Lead magnet</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Optimise for</span><span class="adset-val">Video Views</span></div>
+        </div>
+      </div>
+      <div class="adset-card">
+        <div class="adset-head">
+          <span class="adset-dot" style="background:#C47A3A"></span>
+          <span class="adset-name">Ad Set B — Warm</span>
+        </div>
+        <div class="adset-body">
+          <div class="adset-row"><span class="adset-key">Budget</span><span class="adset-val">$10–15/day</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Placement</span><span class="adset-val">IG Feed + FB Feed</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Creative</span><span class="adset-val">60–90s testimonial video</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">CTA</span><span class="adset-val">Apply Now → Retreat page</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Optimise for</span><span class="adset-val">Landing Page Views</span></div>
+        </div>
+      </div>
+      <div class="adset-card">
+        <div class="adset-head">
+          <span class="adset-dot" style="background:#A03030"></span>
+          <span class="adset-name">Ad Set C — Hot</span>
+        </div>
+        <div class="adset-body">
+          <div class="adset-row"><span class="adset-key">Budget</span><span class="adset-val">$12–20/day</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Placement</span><span class="adset-val">IG Stories + FB</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Creative</span><span class="adset-val">Urgency static + short video</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">CTA</span><span class="adset-val">Book Discovery Call</span></div>
+          <div class="adset-divider"></div>
+          <div class="adset-row"><span class="adset-key">Optimise for</span><span class="adset-val">Conversions / Leads</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="animate d6">
+    <p class="label">Budget Overview</p>
+    <div class="budget-row">
+      <div class="budget-cell head">Phase</div>
+      <div class="budget-cell head">Daily</div>
+      <div class="budget-cell head">Monthly Est.</div>
+
+      <div class="budget-cell">
+        <div class="budget-phase">Phase 1 — Awareness</div>
+        <div class="budget-period">May – June 2026</div>
+      </div>
+      <div class="budget-cell"><div class="budget-num">$8–15</div></div>
+      <div class="budget-cell"><div class="budget-num">$240–450</div></div>
+
+      <div class="budget-cell">
+        <div class="budget-phase">Phase 2 — Lead Gen</div>
+        <div class="budget-period">July – September 2026</div>
+      </div>
+      <div class="budget-cell"><div class="budget-num">$20–35</div></div>
+      <div class="budget-cell"><div class="budget-num">$600–1,050</div></div>
+
+      <div class="budget-cell">
+        <div class="budget-phase">Phase 3 — Urgency</div>
+        <div class="budget-period">October – November 14</div>
+      </div>
+      <div class="budget-cell"><div class="budget-num">$40–70</div></div>
+      <div class="budget-cell"><div class="budget-num">$1,200–2,100</div></div>
+
+      <div class="budget-cell total">
+        <div class="budget-phase">Total Campaign Estimate</div>
+        <div class="budget-period">7 months</div>
+      </div>
+      <div class="budget-cell total"><div class="budget-num">—</div></div>
+      <div class="budget-cell total"><div class="budget-num">$3,500–6,500</div></div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="animate d7">
+    <p class="label">Key Numbers to Watch</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-metric">Cost per Lead (CPL)</div>
+        <div class="kpi-target">$15–40</div>
+        <div class="kpi-note">If higher → tighten audience or simplify the form</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-metric">Cost per Discovery Call</div>
+        <div class="kpi-target">$80–200</div>
+        <div class="kpi-note">If higher → review the call booking flow</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-metric">Link Click-Through Rate</div>
+        <div class="kpi-target">1.5%+</div>
+        <div class="kpi-note">If below 0.8% → refresh the creative hook</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-metric">Video Retention @ 15s</div>
+        <div class="kpi-target">40%+</div>
+        <div class="kpi-note">If lower → rework the first 3 seconds</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY REMINDERS -->
+  <div class="animate d8">
+    <p class="label">3 Things to Always Remember</p>
+    <div style="display:flex; flex-direction:column; gap:0.75rem;">
+      <div class="callout">
+        <span class="callout-icon">📸</span>
+        <div class="callout-text"><strong>Content is king.</strong> The Perth photoshoot (May 7), Chennai keynote (Jul 24), and Perth keynote (Aug 19) are the three biggest creative moments. Plan shoots specifically for ad assets — vertical clips, authentic moments, and Grace speaking on stage.</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><strong>Meta's policies are strict for wellness/spiritual content.</strong> Never use "before and after" transformation language or imply guaranteed outcomes. Get ad copy reviewed before publishing to avoid account flags.</div>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">📊</span>
+        <div class="callout-text"><strong>Weekly check-ins are non-negotiable.</strong> Pull spend, CTR, CPL, and calls booked every week. If a metric is off for 5+ consecutive days, act immediately — kill the ad, test a new creative, or adjust the audience.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-brand">Grace Najean · Soulfluence</div>
+  <p class="footer-note">Meta Ads Strategy Summary · May–November 2026 · gracenajean.com</p>
+</footer>
+
+</body>
+</html>
